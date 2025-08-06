@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "spinreset",
+	"version": "${version}",
+	"name": "Spin Reset",
+	"description": "Hold ALT and right-click an item frame to reset its rotation.",
+	"authors": [
+		"Fy17"
+	],
+	"contact": {
+		"issues": "https://discord.gg/6gBT2CgqQj",
+		"sources": "https://github.com/FySjutton/SpinReset"
+	},
+	"license": "Fy's Projects License",
+	"icon": "assets/spinreset/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"avox.spinreset.SpinReset"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.14.4",
+		"minecraft": ">=1.19 <=1.21.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"avox.spinreset.discord": "https://discord.gg/V2BXH2q6Rq"
+			},
+			"update_checker": true
+		}
+	}
+}
