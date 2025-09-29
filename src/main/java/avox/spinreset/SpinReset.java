@@ -11,6 +11,7 @@ import net.minecraft.entity.decoration.ItemFrameEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class SpinReset implements ModInitializer {
@@ -18,13 +19,13 @@ public class SpinReset implements ModInitializer {
 			Text.translatable("avox.spinreset.reset_key").getString(),
 			InputUtil.Type.KEYSYM,
 			GLFW.GLFW_KEY_LEFT_ALT,
-			Text.translatable("avox.spinreset.title").getString()
+            KeyBinding.Category.create(Identifier.of(Text.translatable("avox.spinreset.title").getString()))
 	));
 
 	@Override
 	public void onInitialize() {
 		UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-			if (!world.isClient || MinecraftClient.getInstance().interactionManager == null) return ActionResult.PASS;
+			if (!world.isClient() || MinecraftClient.getInstance().interactionManager == null) return ActionResult.PASS;
 
 			if (entity instanceof ItemFrameEntity itemFrame) {
 				boolean isResetDown = resetKeybind.isPressed();

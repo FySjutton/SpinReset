@@ -1,6 +1,7 @@
 plugins {
 	id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
+    id "com.modrinth.minotaur" version "2.+"
 }
 
 version = project.mod_version
@@ -10,6 +11,9 @@ base {
 	archivesName = project.archives_base_name
 }
 
+repositories {
+    gradlePluginPortal()
+}
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -45,4 +49,25 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_${inputs.properties.archivesName}"}
 	}
+}
+
+def changelogText = ''
+def changelogFile = file('CHANGELOG.md')
+if (changelogFile.exists()) {
+    changelogText = changelogFile.text
+}
+
+modrinth {
+    token = System.getenv('MODRINTH_TOKEN')
+    projectId = 'spinreset'
+    versionNumber = project.mod_version
+    versionType = 'release'
+    uploadFile = remapJar
+    gameVersions = ['1.21.9-rc1']
+    loaders = ['fabric']
+    changelog = changelogText
+
+    dependencies {
+        required.project 'fabric-api'
+    }
 }
