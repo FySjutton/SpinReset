@@ -1,1 +1,1 @@
-Updated the mod to 1.21.9-rc1
+Fixed keybind category not working properly

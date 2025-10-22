@@ -19,7 +19,7 @@ public class SpinReset implements ModInitializer {
 			Text.translatable("avox.spinreset.reset_key").getString(),
 			InputUtil.Type.KEYSYM,
 			GLFW.GLFW_KEY_LEFT_ALT,
-            KeyBinding.Category.create(Identifier.of(Text.translatable("avox.spinreset.title").getString()))
+            KeyBinding.Category.create(Identifier.of("spinreset", "category.spinreset.spinreset"))
 	));
 
 	@Override
